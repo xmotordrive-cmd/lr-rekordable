@@ -4,32 +4,26 @@
 <meta charset="utf-8">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  :root { --red: #d62027; --red2: #e73a41; --ink: #1e1c1c; --sub: #6b6566; --bg: #faf7f3; }
+  :root { --red: #d6492f; --ink: #1e1c1c; --sub: #6b6566; --bg: #faf7f3; }
   body { font-family: "IPAPGothic", "IPAGothic", sans-serif; background: #ddd; }
   .slide {
     width: 1080px; height: 1350px; position: relative; overflow: hidden;
     background: var(--bg); color: var(--ink); padding: 96px 88px;
   }
-  /* 放送の波紋（スプラッシュの REC ランプから広がる輪） */
+  /* 放送の波紋（マークの赤い点から広がる輪） */
   .rings { position: absolute; border-radius: 50%; pointer-events: none;
-    background: repeating-radial-gradient(circle, transparent 0 78px, rgba(214,32,39,.10) 78px 80px); }
+    background: repeating-radial-gradient(circle, transparent 0 78px, rgba(30,28,28,.07) 78px 80px); }
   .serif { font-family: "Liberation Serif", "DejaVu Serif", serif; }
   .red { color: var(--red); }
   .tag { display: inline-flex; align-items: center; gap: 14px; border: 2px solid var(--red); color: var(--red);
     border-radius: 999px; padding: 10px 28px; font-size: 28px; letter-spacing: .1em; background: var(--bg); position: relative; }
-  .lamp { width: 22px; height: 22px; border-radius: 50%; flex: none;
-    background: radial-gradient(circle at 35% 30%, #ff8a8f 0 18%, var(--red2) 40%, #b3141b 100%);
-    box-shadow: 0 0 0 3px #e3e3e6, 0 0 22px 6px rgba(231,58,65,.45); }
-  .face { position: absolute; }
-  .foot { position: absolute; left: 88px; right: 88px; bottom: 60px; font-size: 22px; color: var(--sub); line-height: 1.6; }
+  .lamp { width: 20px; height: 20px; border-radius: 50%; flex: none; background: var(--red); }
+    .foot { position: absolute; left: 88px; right: 88px; bottom: 60px; font-size: 22px; color: var(--sub); line-height: 1.6; }
 
-  /* リールの目 → 番号マーク */
-  .reel { flex: 0 0 96px; height: 96px; border-radius: 50%; position: relative;
-    background: radial-gradient(circle, #fff 0 9%, var(--red) 9.5% 22%, transparent 22.5%),
-      conic-gradient(from 10deg, #4a4a52 0 40deg, #d9d9de 40deg 80deg, #4a4a52 80deg 120deg, #d9d9de 120deg 160deg, #4a4a52 160deg 200deg, #d9d9de 200deg 240deg, #4a4a52 240deg 280deg, #d9d9de 280deg 320deg, #4a4a52 320deg 360deg);
-    box-shadow: inset 0 0 0 8px #c9c9cf, 0 2px 6px rgba(0,0,0,.15); }
-  .reel b { position: absolute; right: -10px; bottom: -10px; width: 44px; height: 44px; border-radius: 50%;
-    background: var(--red); color: #fff; font-size: 26px; display: flex; align-items: center; justify-content: center; font-family: "Liberation Sans", sans-serif; }
+  /* 番号：マークの赤い点 */
+  .reel { flex: 0 0 84px; height: 84px; border-radius: 50%; background: var(--red); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 40px; font-family: "Liberation Serif", serif; }
+  .reel b { font-weight: normal; }
 
   /* slide 1 */
   .s1 h1 { font-size: 118px; line-height: 1.0; margin-top: 44px; font-weight: normal; }
@@ -48,26 +42,26 @@
   .steps b { color: var(--red); margin-right: 18px; font-family: "Liberation Serif", serif; font-size: 44px; }
   .spec { margin-top: 40px; font-size: 31px; color: var(--sub); line-height: 1.7; }
   .cta { margin-top: 48px; display: inline-flex; align-items: center; gap: 18px; background: var(--red); color: #fff;
-    font-size: 40px; font-weight: bold; padding: 26px 48px; border-radius: 999px; box-shadow: 0 10px 30px rgba(214,32,39,.3); }
-  .cta .lamp { box-shadow: 0 0 0 3px #fff; background: #fff; width: 18px; height: 18px; }
+    font-size: 40px; font-weight: bold; padding: 26px 48px; border-radius: 999px; box-shadow: 0 10px 30px rgba(214,73,47,.3); }
+  .cta .lamp { background: #fff; width: 18px; height: 18px; }
 </style>
 </head>
 <body>
 
 <!-- 1：表紙 -->
 <section class="slide s1" id="s1">
-  <div class="rings" style="width:2200px;height:2200px;left:-333px;top:-320px"></div>
+  <div class="rings" style="width:2400px;height:2400px;left:-660px;top:-36px"></div>
   <span class="tag"><span class="lamp"></span>REC ・ for Mac</span>
   <h1 class="serif">LR<br><span class="red">Rekordable</span></h1>
   <p class="lead">好きなラジオ番組を、<br>予約して<span class="red">自動で録音。</span></p>
   <p class="sub">全国のコミュニティ FM・毎週予約・追っかけ再生</p>
-  <img class="face" src="splash-face.png" style="width:780px;left:150px;top:600px">
+  <svg class="mark" viewBox="0 0 640 370" style="position:absolute;width:820px;left:130px;top:780px"><path d="M60 300 A260 260 0 0 1 580 300" fill="none" stroke="#a5a3a0" stroke-width="12"/><path d="M155 300 A165 165 0 0 1 485 300" fill="none" stroke="#1e1c1c" stroke-width="20"/><line x1="10" y1="300" x2="630" y2="300" stroke="#1e1c1c" stroke-width="20" stroke-linecap="round"/><circle cx="320" cy="300" r="56" fill="#d6492f"/></svg>
 </section>
 
 <!-- 2：できること -->
 <section class="slide s2" id="s2">
-  <div class="rings" style="width:1400px;height:1400px;left:281px;top:-605px"></div>
-  <img class="face" src="splash-face.png" style="width:330px;right:30px;top:20px">
+  <div class="rings" style="width:1400px;height:1400px;left:160px;top:-449px"></div>
+  <svg class="mark" viewBox="0 0 640 370" style="position:absolute;width:300px;right:70px;top:110px"><path d="M60 300 A260 260 0 0 1 580 300" fill="none" stroke="#a5a3a0" stroke-width="12"/><path d="M155 300 A165 165 0 0 1 485 300" fill="none" stroke="#1e1c1c" stroke-width="20"/><line x1="10" y1="300" x2="630" y2="300" stroke="#1e1c1c" stroke-width="20" stroke-linecap="round"/><circle cx="320" cy="300" r="56" fill="#d6492f"/></svg>
   <span class="tag"><span class="lamp"></span>できること</span>
   <h2>聴き逃しを、<br><span class="red">なくそう。</span></h2>
   <div class="feat"><div class="reel"><b>1</b></div><div><h3>番組表から予約</h3><p>この回だけ／毎週。来週の分も先に予約</p></div></div>
@@ -79,8 +73,8 @@
 
 <!-- 3：はじめかた -->
 <section class="slide s3" id="s3">
-  <div class="rings" style="width:1800px;height:1800px;left:80px;top:27px"></div>
-  <img class="face" src="splash-face.png" style="width:380px;right:20px;bottom:130px">
+  <div class="rings" style="width:1800px;height:1800px;left:-50px;top:182px"></div>
+  <svg class="mark" viewBox="0 0 640 370" style="position:absolute;width:340px;right:60px;bottom:230px"><path d="M60 300 A260 260 0 0 1 580 300" fill="none" stroke="#a5a3a0" stroke-width="12"/><path d="M155 300 A165 165 0 0 1 485 300" fill="none" stroke="#1e1c1c" stroke-width="20"/><line x1="10" y1="300" x2="630" y2="300" stroke="#1e1c1c" stroke-width="20" stroke-linecap="round"/><circle cx="320" cy="300" r="56" fill="#d6492f"/></svg>
   <span class="tag"><span class="lamp"></span>はじめかた</span>
   <h2>3 ステップで<br><span class="red">すぐ使えます</span></h2>
   <ol class="steps">
