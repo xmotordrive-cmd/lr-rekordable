@@ -4,106 +4,94 @@
 <meta charset="utf-8">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "IPAPGothic", "IPAGothic", sans-serif; background: #111; }
+  :root { --red: #d62027; --red2: #e73a41; --ink: #1e1c1c; --sub: #6b6566; --bg: #faf7f3; }
+  body { font-family: "IPAPGothic", "IPAGothic", sans-serif; background: #ddd; }
   .slide {
     width: 1080px; height: 1350px; position: relative; overflow: hidden;
-    background: radial-gradient(120% 80% at 80% 0%, #2b2350 0%, #141226 55%, #0c0b17 100%);
-    color: #f4f1ea; padding: 96px 88px;
+    background: var(--bg); color: var(--ink); padding: 96px 88px;
   }
-  .accent { color: #ffb547; }
-  .tag {
-    display: inline-block; border: 2px solid #ffb547; color: #ffb547;
-    border-radius: 999px; padding: 10px 26px; font-size: 28px; letter-spacing: .08em;
-  }
-  .rec-dot { display:inline-block; width:22px; height:22px; border-radius:50%; background:#ff4d4d;
-    box-shadow: 0 0 24px #ff4d4d; margin-right: 14px; vertical-align: middle; }
-  .wave { position:absolute; left:0; right:0; bottom:0; height:300px; display:flex; align-items:flex-end; gap:10px; padding:0 40px; opacity:.55; }
-  .wave span { flex:1; background: linear-gradient(#ffb547, #ff6b6b); border-radius: 6px 6px 0 0; }
-  .foot { position:absolute; left:88px; right:88px; bottom:56px; font-size:22px; color:#bdb7cc; line-height:1.6; }
+  /* 放送の波紋（スプラッシュの REC ランプから広がる輪） */
+  .rings { position: absolute; border-radius: 50%; pointer-events: none;
+    background: repeating-radial-gradient(circle, transparent 0 78px, rgba(214,32,39,.10) 78px 80px); }
+  .serif { font-family: "Liberation Serif", "DejaVu Serif", serif; }
+  .red { color: var(--red); }
+  .tag { display: inline-flex; align-items: center; gap: 14px; border: 2px solid var(--red); color: var(--red);
+    border-radius: 999px; padding: 10px 28px; font-size: 28px; letter-spacing: .1em; background: var(--bg); position: relative; }
+  .lamp { width: 22px; height: 22px; border-radius: 50%; flex: none;
+    background: radial-gradient(circle at 35% 30%, #ff8a8f 0 18%, var(--red2) 40%, #b3141b 100%);
+    box-shadow: 0 0 0 3px #e3e3e6, 0 0 22px 6px rgba(231,58,65,.45); }
+  .face { position: absolute; }
+  .foot { position: absolute; left: 88px; right: 88px; bottom: 60px; font-size: 22px; color: var(--sub); line-height: 1.6; }
+
+  /* リールの目 → 番号マーク */
+  .reel { flex: 0 0 96px; height: 96px; border-radius: 50%; position: relative;
+    background: radial-gradient(circle, #fff 0 9%, var(--red) 9.5% 22%, transparent 22.5%),
+      conic-gradient(from 10deg, #4a4a52 0 40deg, #d9d9de 40deg 80deg, #4a4a52 80deg 120deg, #d9d9de 120deg 160deg, #4a4a52 160deg 200deg, #d9d9de 200deg 240deg, #4a4a52 240deg 280deg, #d9d9de 280deg 320deg, #4a4a52 320deg 360deg);
+    box-shadow: inset 0 0 0 8px #c9c9cf, 0 2px 6px rgba(0,0,0,.15); }
+  .reel b { position: absolute; right: -10px; bottom: -10px; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--red); color: #fff; font-size: 26px; display: flex; align-items: center; justify-content: center; font-family: "Liberation Sans", sans-serif; }
 
   /* slide 1 */
-  .s1 h1 { font-size: 132px; line-height: 1.05; margin: 56px 0 40px; letter-spacing: -.01em; }
-  .s1 .lead { font-size: 50px; line-height: 1.55; }
-  .card {
-    margin-top: 72px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15);
-    border-radius: 32px; padding: 40px 44px; width: 760px; backdrop-filter: blur(4px);
-  }
-  .card .row { display:flex; justify-content:space-between; align-items:center; }
-  .card .time { font-size: 30px; color:#bdb7cc; }
-  .card .title { font-size: 44px; margin: 14px 0 8px; }
-  .card .st { font-size: 28px; color:#bdb7cc; }
-  .pill { font-size: 26px; background:#ff4d4d; color:#fff; padding:8px 20px; border-radius:999px; }
-  .bar { height: 10px; background: rgba(255,255,255,.15); border-radius: 5px; margin-top: 26px; }
-  .bar i { display:block; height:100%; width:62%; background: linear-gradient(90deg,#ffb547,#ff6b6b); border-radius:5px; }
+  .s1 h1 { font-size: 118px; line-height: 1.0; margin-top: 44px; font-weight: normal; }
+  .s1 .lead { font-size: 52px; line-height: 1.55; margin-top: 36px; letter-spacing: .04em; }
+  .s1 .sub { font-size: 32px; color: var(--sub); margin-top: 24px; line-height: 1.6; }
 
   /* slide 2 */
-  .s2 h2 { font-size: 76px; margin: 40px 0 56px; line-height:1.2; }
-  .feat { display:flex; gap: 32px; align-items:flex-start; margin-bottom: 44px; }
-  .num { flex: 0 0 88px; height: 88px; border-radius: 24px; background:#ffb547; color:#141226;
-    font-size: 46px; font-weight: bold; display:flex; align-items:center; justify-content:center; }
-  .feat h3 { font-size: 46px; margin-bottom: 10px; }
-  .feat p { font-size: 32px; color:#cfc9dc; line-height: 1.5; }
+  .s2 h2 { font-size: 76px; margin: 40px 0 60px; line-height: 1.2; }
+  .feat { display: flex; gap: 40px; align-items: center; margin-bottom: 46px; }
+  .feat h3 { font-size: 44px; margin-bottom: 8px; }
+  .feat p { font-size: 31px; color: var(--sub); line-height: 1.5; }
 
   /* slide 3 */
-  .s3 h2 { font-size: 84px; margin: 40px 0 48px; line-height:1.2; }
-  .steps { font-size: 40px; line-height: 1.6; }
-  .steps li { list-style:none; padding: 26px 0; border-bottom: 1px solid rgba(255,255,255,.15); }
-  .steps b { color:#ffb547; margin-right: 18px; }
-  .spec { margin-top: 48px; font-size: 32px; color:#cfc9dc; line-height:1.7; }
-  .cta { margin-top: 56px; display:inline-block; background:#ffb547; color:#141226; font-size: 40px;
-    font-weight:bold; padding: 26px 48px; border-radius: 999px; }
+  .s3 h2 { font-size: 80px; margin: 40px 0 44px; line-height: 1.2; }
+  .steps li { list-style: none; padding: 24px 0; border-bottom: 2px solid #e6dfdb; font-size: 38px; line-height: 1.5; }
+  .steps b { color: var(--red); margin-right: 18px; font-family: "Liberation Serif", serif; font-size: 44px; }
+  .spec { margin-top: 40px; font-size: 31px; color: var(--sub); line-height: 1.7; }
+  .cta { margin-top: 48px; display: inline-flex; align-items: center; gap: 18px; background: var(--red); color: #fff;
+    font-size: 40px; font-weight: bold; padding: 26px 48px; border-radius: 999px; box-shadow: 0 10px 30px rgba(214,32,39,.3); }
+  .cta .lamp { box-shadow: 0 0 0 3px #fff; background: #fff; width: 18px; height: 18px; }
 </style>
 </head>
 <body>
 
+<!-- 1：表紙 -->
 <section class="slide s1" id="s1">
-  <span class="tag">for Mac</span>
-  <h1>LR<br><span class="accent">Rekordable</span></h1>
-  <p class="lead">好きなラジオ番組を、<br>予約して<span class="accent">自動で録音。</span></p>
-  <div class="card">
-    <div class="row"><span class="time">今夜 22:00 – 23:00 ・ 毎週</span><span class="pill"><span class="rec-dot" style="width:14px;height:14px;margin-right:8px;box-shadow:none;background:#fff"></span>録音中</span></div>
-    <div class="title">お気に入りの番組</div>
-    <div class="st">全国のコミュニティ FM</div>
-    <div class="bar"><i></i></div>
-  </div>
-  <div class="wave" id="w1"></div>
+  <div class="rings" style="width:2200px;height:2200px;left:-333px;top:-320px"></div>
+  <span class="tag"><span class="lamp"></span>REC ・ for Mac</span>
+  <h1 class="serif">LR<br><span class="red">Rekordable</span></h1>
+  <p class="lead">好きなラジオ番組を、<br>予約して<span class="red">自動で録音。</span></p>
+  <p class="sub">全国のコミュニティ FM・毎週予約・追っかけ再生</p>
+  <img class="face" src="splash-face.png" style="width:780px;left:150px;top:600px">
 </section>
 
+<!-- 2：できること -->
 <section class="slide s2" id="s2">
-  <span class="tag">できること</span>
-  <h2>聴き逃しを、<br><span class="accent">なくそう。</span></h2>
-  <div class="feat"><div class="num">1</div><div><h3>番組表から予約</h3><p>この回だけ／毎週。<br>来週の分も先に予約できます</p></div></div>
-  <div class="feat"><div class="num">2</div><div><h3>静かに自動録音</h3><p>録音中は音が出ないので、<br>作業中や夜間も気になりません</p></div></div>
-  <div class="feat"><div class="num">3</div><div><h3>スリープ中も OK</h3><p>予約の前に Mac を起こして録音。<br>ふたを閉じたままでも大丈夫</p></div></div>
-  <div class="feat"><div class="num">4</div><div><h3>どこでも再生</h3><p>AAC（.m4a）で保存。<br>iPhone やミュージックでそのまま</p></div></div>
-  <div class="wave" id="w2" style="height:140px;opacity:.35"></div>
+  <div class="rings" style="width:1400px;height:1400px;left:281px;top:-605px"></div>
+  <img class="face" src="splash-face.png" style="width:330px;right:30px;top:20px">
+  <span class="tag"><span class="lamp"></span>できること</span>
+  <h2>聴き逃しを、<br><span class="red">なくそう。</span></h2>
+  <div class="feat"><div class="reel"><b>1</b></div><div><h3>番組表から予約</h3><p>この回だけ／毎週。来週の分も先に予約</p></div></div>
+  <div class="feat"><div class="reel"><b>2</b></div><div><h3>静かに自動録音</h3><p>録音中は音が出ないので、作業中や夜間も</p></div></div>
+  <div class="feat"><div class="reel"><b>3</b></div><div><h3>スリープ中も OK</h3><p>予約の前に Mac を起こして録音</p></div></div>
+  <div class="feat"><div class="reel"><b>4</b></div><div><h3>何局でも同時に</h3><p>複数の局の番組を同時に録音</p></div></div>
+  <div class="feat"><div class="reel"><b>5</b></div><div><h3>どこでも再生</h3><p>AAC（.m4a）で保存。iPhone でもそのまま</p></div></div>
 </section>
 
+<!-- 3：はじめかた -->
 <section class="slide s3" id="s3">
-  <span class="tag">はじめかた</span>
-  <h2>3 ステップで<br><span class="accent">すぐ使えます</span></h2>
+  <div class="rings" style="width:1800px;height:1800px;left:80px;top:27px"></div>
+  <img class="face" src="splash-face.png" style="width:380px;right:20px;bottom:130px">
+  <span class="tag"><span class="lamp"></span>はじめかた</span>
+  <h2>3 ステップで<br><span class="red">すぐ使えます</span></h2>
   <ol class="steps">
     <li><b>01</b>GitHub の Releases から DMG をダウンロード</li>
     <li><b>02</b>「アプリケーション」へドラッグ</li>
     <li><b>03</b>起動して、聴きたい番組を予約</li>
   </ol>
-  <p class="spec">macOS 14.4 以降（Apple シリコン・Intel）<br>使う人の情報や記録は外に送りません</p>
-  <span class="cta">リンクはプロフィールから →</span>
-  <p class="foot">※ ListenRadio の公式アプリではありません。録音は私的利用の範囲でお楽しみください。再配布・ネット公開はできません。</p>
+  <p class="spec">macOS 14.4 以降<br>（Apple シリコン・Intel）<br>使う人の情報や記録は<br>外に送りません</p>
+  <span class="cta"><span class="lamp"></span>リンクはプロフィールから</span>
+  <p class="foot">※ ListenRadio の公式アプリではありません。録音は私的利用の範囲でお楽しみください。<br>再配布・ネット公開はできません。</p>
 </section>
 
-<script>
-  for (const [id, n] of [["w1", 48], ["w2", 48]]) {
-    const el = document.getElementById(id);
-    let seed = id === "w1" ? 7 : 3;
-    const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-    for (let i = 0; i < n; i++) {
-      const s = document.createElement("span");
-      const env = Math.sin(Math.PI * i / (n - 1));
-      s.style.height = (15 + 85 * env * (0.35 + 0.65 * rnd())) + "%";
-      el.appendChild(s);
-    }
-  }
-</script>
 </body>
 </html>
