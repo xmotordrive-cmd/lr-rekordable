@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/splash.png" width="200" alt="LR Rekordable">
+  <img src="images/cover.png" width="620" alt="LR Rekordable　まちの声を、ゆっくり録る。">
 </p>
 
 # LR Rekordable
