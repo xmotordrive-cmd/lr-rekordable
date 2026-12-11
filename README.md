@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/icon.svg" width="160" alt="LR Rekordable のアイコン">
+</p>
+
 # LR Rekordable
 
 ListenRadio（リスラジ）の番組を予約して自動で録音する、Mac のアプリです。
